@@ -1,10 +1,10 @@
 from paytmpg.pg.response.BaseResponseBody import BaseResponseBody
-from paytmpg.pg.response.BaseResponseBodyfeerate import BaseResponseBodyfeerate
+from paytmpg.pg.response.BaseResponseBodyFeeRate import BaseResponseBodyFeeRate
 from paytmpg.pg.response.ChildTransaction import ChildTransaction
 from paytmpg.pg.utils.stringUtil import make_string, equals
 
 
-class NativePaymentStatusResponseBody(BaseResponseBody,BaseResponseBodyfeerate):
+class NativePaymentStatusResponseBody(BaseResponseBody,BaseResponseBodyFeeRate):
 
     def __init__(self):
         self.customMerchantResponse = None
