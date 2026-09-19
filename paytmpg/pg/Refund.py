@@ -68,7 +68,7 @@ class Refund:
     @staticmethod
     def __validate_refund(refund_detail):
         """validate_refund checks if all mandatory parameters are present for Refund api
-        If not, then is will throw the RequestValidationException exception
+        If not, then it will throw the RequestValidationException exception
         :param refund_detail: RefundInitiateRequest object
         :return: raise exception if any mandatory parameter is missing
         """
