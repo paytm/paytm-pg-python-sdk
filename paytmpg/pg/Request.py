@@ -33,10 +33,11 @@ class Request:
         MerchantProperty.logger.info("Request :: do_transaction response for request: {} ".format(res))
         MerchantProperty.logger.info("Request :: do_transaction response content for request: {} ".format(res.content))
         response.set_json_response(res.content)
-        if res.status_code == "500" or res.status_code == "400":
+        if res.status_code in (400, 500):
             MerchantProperty.logger.info(
                 "Request :: do_transaction for request: status code {}".format(res.status_code))
-            return SDKException.get_sdk_exception(str(res.content))
+            raise SDKException.get_sdk_exception_with_json_data(
+                "Received HTTP status code {} from Paytm".format(res.status_code), res.content)
         str_body = cls.__get_body_from_response_content(str(res.content))
         request_response = res.json()
         JsonToObject(request_response, response.get_response_object())
